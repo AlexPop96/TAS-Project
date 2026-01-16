@@ -1,5 +1,6 @@
 package base;
 
+import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -10,7 +11,7 @@ import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 
-public class BaseTests {
+public class TestBase {
 
     private WebDriver driver;
     protected LoginPage loginPage;
@@ -23,6 +24,8 @@ public class BaseTests {
 
     @BeforeClass
     public void setUp(){
+
+        WebDriverManager.chromedriver().setup();
 
         ChromeOptions chromeOption = new ChromeOptions();
         chromeOption.addArguments("--remote-allow-origins=*");

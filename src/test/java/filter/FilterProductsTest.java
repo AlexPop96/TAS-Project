@@ -1,10 +1,10 @@
 package filter;
 
-import base.BaseTests;
+import base.TestBase;
 import org.testng.annotations.Test;
 import static org.testng.Assert.*;
 
-public class FilterProductsTest extends BaseTests {
+public class FilterProductsTest extends TestBase {
 
     @Test
     //Filter products based on options from dropdown (6)

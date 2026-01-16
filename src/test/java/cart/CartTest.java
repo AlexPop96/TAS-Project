@@ -1,10 +1,10 @@
 package cart;
 
-import base.BaseTests;
+import base.TestBase;
 import org.testng.annotations.Test;
 import static org.testng.Assert.*;
 
-public class CartTests extends BaseTests {
+public class CartTest extends TestBase {
 
     @Test
     //Add and remove product from the cart (4)

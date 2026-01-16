@@ -1,10 +1,10 @@
 package login;
 
-import base.BaseTests;
+import base.TestBase;
 import org.testng.annotations.Test;
 import static org.testng.Assert.*;
 
-public class LoginTests extends BaseTests {
+public class LoginTest extends TestBase {
 
     @Test
     //Login with standard user and log out (1, 7)

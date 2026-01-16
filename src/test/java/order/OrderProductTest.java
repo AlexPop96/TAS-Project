@@ -1,11 +1,11 @@
 package order;
 
-import base.BaseTests;
+import base.TestBase;
 import enums.CheckoutInformationEnums;
 import org.testng.annotations.Test;
 import static org.testng.Assert.*;
 
-public class OrderProductTest extends BaseTests {
+public class OrderProductTest extends TestBase {
 
     @Test
     //Complete an order for one product (5)
