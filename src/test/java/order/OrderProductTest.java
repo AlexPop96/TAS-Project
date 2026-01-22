@@ -2,29 +2,47 @@ package order;
 
 import base.TestBase;
 import enums.CheckoutInformationEnums;
+import enums.InventoryItem;
+import jdk.jfr.Description;
 import org.testng.annotations.Test;
+import pages.*;
+
+import java.util.Map;
+
 import static org.testng.Assert.*;
 
 public class OrderProductTest extends TestBase {
 
     @Test
-    //Complete an order for one product (5)
+    @Description("Complete an order for one product")
     public void completeOrderOfAProduct() {
-        homePage = loginPage.loginAsStandardUser();
-        productPage = homePage.openFleeceJacket();
+        Map<CheckoutInformationEnums, String> checkoutData = Map.of(
+                CheckoutInformationEnums.FIRST_NAME, "Alex",
+                CheckoutInformationEnums.LAST_NAME, "Pop",
+                CheckoutInformationEnums.POSTAL_CODE, "437295"
+        );
+        HomePage homePage = loginPage.loginStandardUser();
+
+        ProductPage productPage = homePage.openProduct(InventoryItem.FLEECE_JACKET);
         assertTrue(productPage.isBackToProductsEnable(), "Button is not enable!");
-        productPage.addJacketToCart();
-        cartPage = homePage.viewCart();
-        assertTrue(cartPage.getJacketName().contains("Sauce Labs Fleece Jacket"), "Text not found");
-        checkoutInformationPage = cartPage.clickCheckoutButton();
-        assertTrue(checkoutInformationPage.getCheckoutPageMessage().contains("Checkout: Your Information"), "Text not found");
-        checkoutInformationPage.fillField(CheckoutInformationEnums.FIRST_NAME, "Alex");
-        checkoutInformationPage.fillField(CheckoutInformationEnums.LAST_NAME, "Pop");
-        checkoutInformationPage.fillField(CheckoutInformationEnums.POSTAL_CODE, "437295");
-        checkoutOverviewPage = checkoutInformationPage.clickContinueButton();
-        assertTrue(checkoutOverviewPage.getShippingInformation().contains("Free Pony Express Delivery!"), "Text not found");
-        checkoutCompletePage = checkoutOverviewPage.clickFinishButton();
-        assertTrue(checkoutCompletePage.getCompleteOrderMessage().contains("Thank you for your order!"), "Text not found");
+
+        productPage.addProduct();
+
+        CartPage cartPage = homePage.openCart();
+        assertTrue(cartPage.isItemInCart(InventoryItem.FLEECE_JACKET), "Expected item to be present in cart!");
+
+        CheckoutInformationPage checkoutInformationPage = cartPage.clickCheckoutButton();
+        assertTrue(checkoutInformationPage.getCheckoutPageMessage().contains("Checkout: Your Information"), "Checkout information title mismatch");
+
+        CheckoutOverviewPage checkoutOverviewPage = checkoutInformationPage
+                .fillFields(checkoutData)
+                .clickContinueButton();
+
+        assertTrue(checkoutOverviewPage.getShippingInformation().contains("Free Pony Express Delivery!"), "Shipping information mismatch");
+
+        CheckoutCompletePage checkoutCompletePage = checkoutOverviewPage.clickFinishButton();
+        assertTrue(checkoutCompletePage.getCompleteOrderMessage().contains("Thank you for your order!"), "Complete order message mismatch");
+
         checkoutCompletePage.backHomeButton();
     }
 }

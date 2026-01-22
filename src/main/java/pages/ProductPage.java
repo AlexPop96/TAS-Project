@@ -7,7 +7,7 @@ public class ProductPage {
 
     private final WebDriver driver;
     private final By backToProducts = By.xpath("//button[@id='back-to-products']");
-    private final By addJacket = By.id("add-to-cart");
+    private final By addToCartButton = By.cssSelector("button[data-test='add-to-cart']");
 
     public ProductPage(WebDriver driver) {
         this.driver = driver;
@@ -17,7 +17,8 @@ public class ProductPage {
         return driver.findElement(backToProducts).isEnabled();
     }
 
-    public void addJacketToCart(){
-        driver.findElement(addJacket).click();
+    public ProductPage addProduct(){
+        driver.findElement(addToCartButton).click();
+        return this;
     }
 }

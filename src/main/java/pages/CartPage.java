@@ -1,33 +1,35 @@
 package pages;
 
+import enums.InventoryItem;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
-public class CartPage{
+public class CartPage {
 
     private final WebDriver driver;
-    private final By itemName = By.xpath("//div[@data-test='inventory-item-name']");
-    private final By removeItem = By.xpath("//button[@id='remove-sauce-labs-backpack']");
-    private final By jacketName = By.xpath("//div[@data-test='inventory-item-name']");
-    private final By checkoutButton = By.xpath("//button[@id='checkout']");
 
-    public CartPage(WebDriver driver){
+    private final By checkoutButton = By.id("checkout");
+
+    public CartPage(WebDriver driver) {
         this.driver = driver;
     }
 
-    public String getItemName(){
-        return driver.findElement(itemName).getText();
+    public boolean isItemInCart(InventoryItem item) {
+        By locator = By.xpath(
+                "//div[@data-test='inventory-item-name' and normalize-space()='" + item.getDisplayName() + "']"
+        );
+        return !driver.findElements(locator).isEmpty();
     }
 
-    public void removeItemFromCart(){
-        driver.findElement(removeItem).click();
+    public String getFirstItemName() {
+        return driver.findElement(By.cssSelector("[data-test='inventory-item-name']")).getText();
     }
 
-    public String getJacketName(){
-        return driver.findElement(jacketName).getText();
+    public void removeItem(InventoryItem item) {
+        driver.findElement(By.cssSelector("button[data-test='" + item.getRemoveDataTest() + "']")).click();
     }
 
-    public CheckoutInformationPage clickCheckoutButton(){
+    public CheckoutInformationPage clickCheckoutButton() {
         driver.findElement(checkoutButton).click();
         return new CheckoutInformationPage(driver);
     }
