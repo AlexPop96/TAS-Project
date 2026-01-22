@@ -2,6 +2,7 @@ package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import utils.ConfigReader;
 
 public class LoginPage {
 
@@ -17,44 +18,61 @@ public class LoginPage {
     }
 
     public void setUsernameField(String username){
+        driver.findElement(usernameField).clear();
         driver.findElement(usernameField).sendKeys(username);
     }
 
     public void setPasswordField(String password){
+        driver.findElement(passwordField).clear();
         driver.findElement(passwordField).sendKeys(password);
     }
 
-    public HomePage clickLoginButton(){
+    public void clickLoginButton(){
         driver.findElement(loginButton).click();
+    }
+
+
+    public void attemptLogin(String username, String password){
+        setUsernameField(username);
+        setPasswordField(password);
+        clickLoginButton();
+    }
+
+    public HomePage loginValid(String username, String password){
+        attemptLogin(username, password);
         return new HomePage(driver);
     }
 
-    public LoginPage clickLoginButtonWrongCredentials(){
-        driver.findElement(loginButton).click();
-        return new LoginPage(driver);
+    public HomePage loginStandardUser(){
+        return loginValid(
+        ConfigReader.get("user.standard.username"),
+        ConfigReader.get("user.password")
+        );
     }
 
-    public LoginPage clickLoginButtonLockedUser(){
-        driver.findElement(loginButton).click();
-        return new LoginPage(driver);
+    public void loginLockedUser(){
+        attemptLogin(
+                ConfigReader.get("user.locked.username"),
+                ConfigReader.get("user.password")
+        );
     }
 
-    public void clickCloseModalButton(){
-        driver.findElement(closeButton).click();
+    public void loginWithWrongPassword(){
+        attemptLogin(
+                ConfigReader.get("user.standard.username"),
+                ConfigReader.get("user.fake.password")
+        );
     }
 
     public String getErrorMessage(){
         return driver.findElement(loginErrorMessage).getText();
     }
 
-    public boolean isLoginButtonDisplayed(){
-        return driver.findElement(loginButton).isDisplayed();
+    public void closeModal(){
+        driver.findElement(closeButton).click();
     }
 
-    //Method for login with standard user
-    public HomePage loginAsStandardUser(){
-        setUsernameField("standard_user");
-        setPasswordField("secret_sauce");
-        return clickLoginButton();
+    public boolean isLoginButtonDisplayed(){
+        return driver.findElement(loginButton).isDisplayed();
     }
 }

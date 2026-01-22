@@ -6,60 +6,75 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.BeforeMethod;
 import pages.*;
+import utils.ConfigReader;
+
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 
 public class TestBase {
 
-    private WebDriver driver;
+    protected WebDriver driver;
     protected LoginPage loginPage;
-    protected HomePage homePage;
-    protected CartPage cartPage;
-    protected ProductPage productPage;
-    protected CheckoutInformationPage checkoutInformationPage;
-    protected CheckoutOverviewPage checkoutOverviewPage;
-    protected CheckoutCompletePage checkoutCompletePage;
+    private String baseUrl;
 
     @BeforeClass
-    public void setUp(){
+    public void setUp() {
+        baseUrl = ConfigReader.get("base.url");
+        boolean headless = Boolean.parseBoolean(ConfigReader.get("headless"));
 
         WebDriverManager.chromedriver().setup();
 
-        ChromeOptions chromeOption = new ChromeOptions();
-        chromeOption.addArguments("--remote-allow-origins=*");
-        chromeOption.addArguments("--ignore-certificate-errors");
-        chromeOption.addArguments("--disable-infobars");
-        chromeOption.addArguments("--disable-popup-blocking");
-        chromeOption.addArguments("--disable-default-apps");
-        chromeOption.addArguments("--no-first-run");
-        chromeOption.addArguments("--no-default-browser-check");
-        chromeOption.addArguments("--disable-search-engine-choice-screen");
-        chromeOption.addArguments("--disable-notifications");
-        chromeOption.addArguments("--disable-extensions");
-        chromeOption.addArguments("--password-store=basic");
-        chromeOption.addArguments("--disable-blink-features=PasswordCredential");
-        chromeOption.addArguments("--disable-save-password-bubble");
-        chromeOption.addArguments("--disable-features=PasswordCheck,AutofillAssistant,PasswordManagerOnboarding");
-        chromeOption.addArguments("--incognito");
-        chromeOption.addArguments("--guest");
+        ChromeOptions options = new ChromeOptions();
+
+        if (headless) {
+            options.addArguments("--headless=new");
+        }
+
+        // Stability & UX options
+        options.addArguments("--remote-allow-origins=*");
+        options.addArguments("--ignore-certificate-errors");
+        options.addArguments("--disable-infobars");
+        options.addArguments("--disable-popup-blocking");
+        options.addArguments("--disable-default-apps");
+        options.addArguments("--no-first-run");
+        options.addArguments("--no-default-browser-check");
+        options.addArguments("--disable-search-engine-choice-screen");
+        options.addArguments("--disable-notifications");
+        options.addArguments("--disable-extensions");
+        options.addArguments("--password-store=basic");
+        options.addArguments("--disable-blink-features=PasswordCredential");
+        options.addArguments("--disable-save-password-bubble");
+        options.addArguments("--disable-features=PasswordCheck,AutofillAssistant,PasswordManagerOnboarding");
+        options.addArguments("--incognito");
+        options.addArguments("--guest");
 
         Map<String, Object> prefs = new HashMap<>();
         prefs.put("credentials_enable_service", false);
         prefs.put("profile.password_manager_enabled", false);
-        chromeOption.setExperimentalOption("prefs", prefs);
+        options.setExperimentalOption("prefs", prefs);
 
-        driver = new ChromeDriver(chromeOption);
-        driver.get("https://www.saucedemo.com/");
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+        driver = new ChromeDriver(options);
         driver.manage().window().maximize();
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 
+        driver.get(baseUrl);
         loginPage = new LoginPage(driver);
     }
 
-    @AfterClass
-    public void tearDown(){
-        driver.quit();
+    @BeforeMethod
+    public void resetState() {
+        driver.manage().deleteAllCookies();
+        driver.get(baseUrl);
+        loginPage = new LoginPage(driver);
+    }
+
+    @AfterClass(alwaysRun = true)
+    public void tearDown() {
+        if (driver != null) {
+            driver.quit();
+        }
     }
 }
