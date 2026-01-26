@@ -4,13 +4,9 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.BeforeClass;
-import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.*;
 import pages.*;
 import utils.ConfigReader;
-
-import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -18,7 +14,7 @@ public class TestBase {
 
     protected WebDriver driver;
     protected LoginPage loginPage;
-    private String baseUrl;
+    protected String baseUrl;
 
     @BeforeClass
     public void setUp() {
@@ -58,16 +54,19 @@ public class TestBase {
 
         driver = new ChromeDriver(options);
         driver.manage().window().maximize();
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 
         driver.get(baseUrl);
         loginPage = new LoginPage(driver);
     }
 
+    protected void openBaseUrl(){
+        driver.get(baseUrl);
+    }
+
     @BeforeMethod
     public void resetState() {
         driver.manage().deleteAllCookies();
-        driver.get(baseUrl);
+        openBaseUrl();
         loginPage = new LoginPage(driver);
     }
 

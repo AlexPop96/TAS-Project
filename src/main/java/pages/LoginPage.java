@@ -75,4 +75,8 @@ public class LoginPage {
     public boolean isLoginButtonDisplayed(){
         return driver.findElement(loginButton).isDisplayed();
     }
+
+    public boolean isErrorMessageDisplayed() {
+        return !driver.findElements(loginErrorMessage).isEmpty();
+    }
 }
