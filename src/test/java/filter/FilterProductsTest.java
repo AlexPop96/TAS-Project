@@ -1,22 +1,21 @@
 package filter;
 
-import base.TestBase;
+import base.FilterProductsTestBase;
 import enums.ProductSort;
 import jdk.jfr.Description;
 import org.testng.annotations.Test;
-import pages.HomePage;
 
 import static org.testng.Assert.*;
 
-public class FilterProductsTest extends TestBase {
+public class FilterProductsTest extends FilterProductsTestBase {
 
-    @Test
-    @Description("Filter products based on options from dropdown.")
-    public void selectOptionTest() {
-        HomePage homePage = loginPage.loginStandardUser();
-        homePage.selectFromDropdown(ProductSort.PRICE_HIGH_TO_LOW);
-        assertEquals(homePage.getSelectedDropdownText(), ProductSort.PRICE_HIGH_TO_LOW.text(), "Selection by text failed");
-        homePage.selectFromDropdown(ProductSort.NAME_Z_TO_A);
-        assertEquals(homePage.getSelectedDropdownIndex(), 1, "Dropdown index mismatch");
+    @Test(dataProvider = "sortOptions")
+    @Description("Filter products using dropdown and verify text + index")
+    public void filterProducts(ProductSort sort, int expectedIndex) {
+        homePage.selectFromDropdown(sort);
+
+        assertEquals(homePage.getSelectedDropdownText(), sort.text(), "Dropdown text mismatch");
+        assertEquals(homePage.getSelectedDropdownIndex(), expectedIndex, "Dropdown index mismatch");
     }
 }
+
