@@ -21,4 +21,14 @@ public class CartTest extends TestBase {
         cartPage.removeItem(InventoryItem.BACKPACK);
         assertFalse(cartPage.isItemInCart(InventoryItem.BACKPACK));
     }
+
+    @Test
+    @Description("Add and remove a product from the home page. Check if the product is not in cart")
+    public void removeProductFromHomePageShouldUpdateCart(){
+        HomePage homePage = loginPage.loginStandardUser();
+        homePage.addToCart(InventoryItem.BOLT_TSHIRT);
+        homePage.removeFromCart(InventoryItem.BOLT_TSHIRT);
+        CartPage cartPage = homePage.openCart();
+        assertFalse(cartPage.isItemInCart(InventoryItem.BOLT_TSHIRT));
+    }
 }

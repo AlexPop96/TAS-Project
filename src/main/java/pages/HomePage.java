@@ -20,6 +20,7 @@ public class HomePage {
     private final By logoutButton = By.id("logout_sidebar_link");
     private final By cartButton = By.cssSelector("div[id='shopping_cart_container']");
     private final By filterDropdown = By.cssSelector("select[data-test='product-sort-container']");
+    private final By cartBadge = By.cssSelector("span.shopping_cart_badge");
 
     public HomePage(WebDriver driver) {
         this.driver = driver;
@@ -79,5 +80,17 @@ public class HomePage {
 
     private Select getDropdown() {
         return new Select(driver.findElement(filterDropdown));
+    }
+
+    public boolean isCartBadgeDisplayed(){
+        return !driver.findElements(cartBadge).isEmpty();
+    }
+
+    public int getCartBadgeCount(){
+        return Integer.parseInt(driver.findElement(cartBadge).getText());
+    }
+
+    public boolean isFilterDropdownDisplayed() {
+        return !driver.findElements(filterDropdown).isEmpty();
     }
 }
