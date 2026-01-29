@@ -9,6 +9,7 @@ public class CartPage {
     private final WebDriver driver;
 
     private final By checkoutButton = By.id("checkout");
+    private final By continueShoppingButton = By.id("continue-shopping");
 
     public CartPage(WebDriver driver) {
         this.driver = driver;
@@ -21,10 +22,6 @@ public class CartPage {
         return !driver.findElements(locator).isEmpty();
     }
 
-    public String getFirstItemName() {
-        return driver.findElement(By.cssSelector("[data-test='inventory-item-name']")).getText();
-    }
-
     public void removeItem(InventoryItem item) {
         driver.findElement(By.cssSelector("button[data-test='" + item.getRemoveDataTest() + "']")).click();
     }
@@ -32,5 +29,10 @@ public class CartPage {
     public CheckoutInformationPage clickCheckoutButton() {
         driver.findElement(checkoutButton).click();
         return new CheckoutInformationPage(driver);
+    }
+
+    public HomePage continueShopping(){
+        driver.findElement(continueShoppingButton).click();
+        return new HomePage(driver);
     }
 }

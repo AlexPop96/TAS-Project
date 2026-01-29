@@ -74,6 +74,4 @@ public class LoginTest extends TestBase {
         assertFalse(loginPage.isErrorMessageDisplayed(),
                 "Error message should be cleared after clicking X");
     }
-
-
 }
